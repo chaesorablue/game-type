@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>게이머 유형 테스트 - 나는 혼겜파? 파티파?</title>
+<meta name="description" content="밤샘 보스 공략? 아늑 농장 힐링? 깔깔 파티게임? 질문 12개로 보는 8가지 게이머 유형.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="게임할 때 나는 혼겜파? 파티파? 🎮✨">
+<meta property="og:description" content="질문 12개, 1분! 보스 공략 장인부터 농장 힐링러까지, 내 게이머 유형은?">
+<meta property="og:image" content="https://chaesorablue.github.io/game-type/og.png">
+<meta property="og:url" content="https://chaesorablue.github.io/game-type/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chaesorablue.github.io/game-type/og.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* 게임 밤: 연보라 화면빛 바탕에 결과 색이 번짐. 질문은 엄지로 누르기 쉬운 큰 버튼 두 개 */
+:root{
+  --bg1:#f1ecff; --bg2:#ddd2fa; --ink:#33264a; --muted:#665a78; --card:#fffdf8e8;
+  --pick:#6b4fd1; --pick-dark:#45309a; --pick-ink:#fff;
+  --f-display:"Jua","Gowun Dodum",system-ui,sans-serif;
+  --f-body:"Gowun Dodum","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;word-break:keep-all;overflow-wrap:break-word}
+body{font-family:var(--f-body);color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;
+  min-height:100vh;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border-radius:24px;padding:24px 20px;box-shadow:0 10px 30px #33264a14}
+h1,h2{font-family:var(--f-display);font-weight:400;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pick);outline-offset:3px}
+
+.intro{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;background:#f6e6df}
+.intro h1{font-size:clamp(32px,8.6vw,44px);line-height:1.15}
+.intro p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.cta{background:var(--pick);color:var(--pick-ink);border:0;border-radius:999px;padding:16px 36px;font-family:var(--f-display);font-size:22px;box-shadow:0 6px 0 var(--pick-dark)}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 var(--pick-dark)}
+.meta{font-size:13px;color:var(--muted)}
+
+.bar{height:10px;background:#fff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pick);border-radius:99px;transition:width .3s}
+.qn{font-family:var(--f-display);color:var(--pick-dark);font-size:18px;margin-top:14px}
+.q h2{font-size:clamp(22px,6vw,27px);line-height:1.35;margin:6px 0 18px}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{text-align:left;background:#fff;border:2px solid #fff;border-radius:16px;padding:16px 18px;font-size:17px;line-height:1.45;color:var(--ink);box-shadow:0 3px 0 #33264a1a;transition:border-color .15s,transform .1s}
+.opt:hover{border-color:var(--pick)}
+.opt:active{transform:scale(.98)}
+.back{background:none;border:0;color:var(--muted);font-size:14px;padding:8px 0 0;align-self:flex-start}
+
+.res{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.res .lab{font-size:14px;color:var(--muted)}
+.res .ph{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block;background:#f6e6df}
+.res .ai{font-size:12px;color:var(--muted)}
+.res h1{font-size:clamp(28px,7.6vw,40px);line-height:1.2}
+.res .one{font-size:18px;line-height:1.55;margin:0;max-width:26em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tags span{background:#fff;border-radius:99px;padding:4px 12px;font-size:14px}
+.sec{display:flex;flex-direction:column}
+.sec h3{font-family:var(--f-display);font-weight:400;font-size:20px;margin:0 0 8px}
+.sec ul{margin:0;padding-left:20px;line-height:1.7;font-size:16px}
+.sec p{margin:0;line-height:1.7;font-size:16px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m{background:#fff;border-radius:16px;padding:10px 10px 14px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.m img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;background:#f6e6df}
+.m .k{font-size:13px;color:var(--muted)}
+.m b{font-family:var(--f-display);font-weight:400;font-size:17px;word-break:keep-all}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share button{border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;text-align:center;font-family:var(--f-body)}
+.b1{background:var(--pick-dark);color:#fff}
+.b2{background:#fff;color:var(--ink)}
+.b3{grid-column:1/-1;background:var(--ink);color:#fff}
+.toast{min-height:20px;text-align:center;font-size:14px;color:var(--muted);margin-top:10px}
+.more{display:flex;flex-direction:column;gap:10px}
+.more a{display:block;background:#fff;border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.5}
+.more a b{display:block;font-size:16px}
+.ad{border:2px dashed #b9a6f0;background:#f8f5ff!important}
+.ad small{color:var(--muted)}
+.dex{display:flex;flex-direction:column;gap:10px}
+.dex button{display:flex;gap:12px;align-items:center;background:#fff;border:0;border-radius:14px;padding:10px 12px;text-align:left;color:inherit;width:100%}
+.dex img{width:60px;height:60px;object-fit:cover;border-radius:12px;flex:none;background:#f6e6df}
+.dex b{font-family:var(--f-display);font-weight:400;font-size:18px}
+.dex small{display:block;font-size:14px;color:var(--muted)}
+.foot{text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+.foot a{color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="card intro" id="v-intro">
+    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+    <h1>게임할 때 나는<br>혼겜파? 파티파?</h1>
+    <p>게임 습관으로 보는 <b>나의 게이머 유형</b>!<br>게임 잘 몰라도 OK, 마음 가는 쪽을 고르면 끝!</p>
+    <button class="cta" id="start" type="button">테스트 시작</button>
+    <div class="meta">질문 12개 · 1분 · 로그인·개인정보 없음</div>
+  </section>
+
+  <section class="card q" id="v-q" hidden>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <div class="qn" id="qn"></div>
+    <h2 id="qt"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back" type="button">← 이전 질문</button>
+  </section>
+
+  <div id="v-res" hidden style="display:flex;flex-direction:column;gap:16px">
+    <section class="card res">
+      <div class="lab" id="r-lab">게임할 때 나는</div>
+      <img class="ph" id="r-img" alt="" width="640" height="640">
+      <div class="ai">※ AI로 그린 가상 캐릭터 일러스트예요</div>
+      <h1 id="r-name"></h1>
+      <p class="one" id="r-one"></p>
+      <div class="tags" id="r-tags"></div>
+    </section>
+    <section class="card sec">
+      <h3>이럴 때 딱 나</h3>
+      <ul id="r-list"></ul>
+    </section>
+    <section class="card sec">
+      <h3>찰떡 게임 메이트 · 같이 하면 티격태격</h3>
+      <div class="match" id="r-match"></div>
+    </section>
+    <section class="card sec">
+      <h3>게임 200% 건강하게 즐기는 팁</h3>
+      <p id="r-tip"></p>
+    </section>
+    <section class="card">
+      <div class="share">
+        <button class="b1" id="sh" type="button">결과 공유하기</button>
+        <button class="b2" id="cp" type="button">링크 복사</button>
+        <button class="b2" id="img" type="button">결과 카드 저장</button>
+        <button class="b2" id="again" type="button">다시 하기</button>
+        <button class="b3" id="all" type="button">8가지 게이머 유형 전부 보기</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </section>
+    <section class="card more">
+      <a href="https://blog.naver.com/jjun0306" target="_blank" rel="noopener"><b>Jo프로의 일상 블로그</b>경제·생활 정보부터 AI 영상까지, 테스트 만든 사람의 블로그</a>
+      <a class="ad" href="https://higgsfield.ai?fpr=junbyoung-cf39f6" target="_blank" rel="noopener sponsored"><b>#광고 내 게임 캐릭터를 AI 영상으로?</b>글과 그림으로 AI 영상을 만드는 도구 Higgsfield<br><small>제휴 링크입니다. 가입·구매 시 수수료를 받을 수 있습니다.</small></a>
+    </section>
+  </div>
+
+  <section class="card sec" id="v-all" hidden>
+    <h3>게이머 8유형 도감</h3>
+    <div class="dex" id="all-list"></div>
+    <button class="back" id="all-back" type="button">← 돌아가기</button>
+  </section>
+
+  <div class="foot">재미로 보는 테스트예요. 답변은 어디에도 저장되지 않아요.<br>특정 브랜드·제품과 관계없어요. 그림은 모두 AI로 그린 가상 캐릭터예요.<br>만든 사람 <a href="https://chaesorablue.github.io/" target="_blank" rel="noopener">Jo프로</a></div>
+</div>
+
+<canvas id="cv" width="1080" height="1350" hidden></canvas>
+
+<script>
+/* 세 축: 함께(S 혼자 집중 / P 친구랑 같이), 템포(F 빠르고 짜릿하게 / R 느긋하게), 재미 포인트(G 목표·실력 / E 분위기·이야기). 각 축 첫 질문은 1.5점이라 동점이 없음 */
+const Q = [
+  {ax:0,t:"겨울방학 첫날 밤, 게임을 켠다면?",a:"이어폰 끼고 혼자 푹 빠져든다",b:"친구들한테 \"접속해!\" 메시지부터"},
+  {ax:1,t:"새 게임을 시작하면 나는?",a:"튜토리얼은 스킵! 일단 부딪혀 본다",b:"설명서까지 천천히 다 읽어 본다"},
+  {ax:2,t:"게임을 끝까지 하게 만드는 건?",a:"올클리어, 만렙 같은 목표",b:"다음이 궁금한 이야기와 분위기"},
+  {ax:0,t:"어려운 판에서 막혔을 때 나는?",a:"될 때까지 혼자 다시 도전",b:"친구한테 같이 하자고 부른다"},
+  {ax:1,t:"좋아하는 게임 음악 분위기는?",a:"심장이 뛰는 빠른 비트",b:"잔잔하게 흐르는 피아노"},
+  {ax:2,t:"캐릭터를 꾸밀 때 나는?",a:"능력치 좋은 장비가 최고",b:"능력치보다 예쁜 옷이 먼저"},
+  {ax:0,t:"게임하다 웃긴 장면이 나왔다!",a:"혼자 캡처해서 앨범에 저장",b:"바로 단톡방에 공유한다"},
+  {ax:1,t:"게임 한 판, 내가 좋아하는 길이는?",a:"10분 안에 끝나는 짜릿한 한 판",b:"몇 시간이고 이어지는 느긋한 모험"},
+  {ax:2,t:"게임이 끝나고 기억에 남는 건?",a:"내 최고 기록과 순위",b:"감동적인 장면과 대사"},
+  {ax:0,t:"주말 오후 게임 스타일은?",a:"조용한 방에서 나만의 시간",b:"거실에 모여 왁자지껄"},
+  {ax:1,t:"게임 속 지도에서 나는?",a:"최단 경로로 목적지 직행",b:"구석구석 다 돌아보며 산책"},
+  {ax:2,t:"친구가 게임을 추천해 달라고 하면?",a:"\"이거 실력 늘면 진짜 재밌어\"",b:"\"이거 분위기가 진짜 좋아\""},
+];
+const T = {
+  SFG:{k:"boss",n:"밤샘 보스 공략 장인형",pt:"끝까지 파고드는 집념",c:["#ece7ff","#7a63d6"],one:"어려운 보스일수록 더 불타오르는 타입. 혼자서 패턴을 외우고 또 도전해서 결국 깨고 마는 집념의 플레이어예요.",tags:["보스공략","재도전장인","집념"],
+    l:["\"한 판만 더\"가 새벽까지 이어져요.","공략 영상보다 내 손으로 깨는 게 좋아요.","깼을 때 혼자 조용히 주먹을 불끈 쥐어요."],
+    tip:"한 시간에 한 번은 일어나서 스트레칭! 눈과 손목도 쉬어야 다음 판에 손이 더 잘 풀려요."},
+  SFE:{k:"action",n:"액션 영화 주인공형",pt:"짜릿한 몰입력",c:["#ffe6e0","#e0705a"],one:"화려한 액션과 이야기 속으로 빨려 들어가는 타입. 게임을 하는 동안엔 내가 영화 주인공이 돼요.",tags:["액션몰입","주인공모드","짜릿함"],
+    l:["컷신이 나오면 숨죽이고 봐요.","주인공 대사를 따라 할 때가 있어요.","엔딩 크레딧까지 꼭 다 봐요."],
+    tip:"몰입이 깊은 만큼 소리는 적당히! 이어폰 볼륨을 낮추면 귀도 오래 즐길 수 있어요."},
+  SRG:{k:"puzzle",n:"퍼즐 두뇌 탐정형",pt:"차분한 해결 능력",c:["#e0f3f7","#4aa3b8"],one:"천천히 생각하고 실마리를 찾아 문제를 푸는 타입. '아하!' 하는 순간을 제일 사랑해요.",tags:["퍼즐","두뇌풀가동","아하모먼트"],
+    l:["힌트 보기 버튼은 최후의 수단이에요.","풀릴 때까지 머릿속으로 계속 생각해요.","메모장에 단서를 적어 둔 적이 있어요."],
+    tip:"너무 막히면 잠깐 쉬었다 오세요. 산책하고 돌아오면 답이 갑자기 보일 때가 많아요."},
+  SRE:{k:"farm",n:"아늑 농장 힐링러형",pt:"포근한 여유",c:["#e9f6e2","#6fb35a"],one:"작은 농장을 가꾸고 동물을 돌보며 하루를 마무리하는 타입. 게임은 나만의 쉼터예요.",tags:["힐링게임","농장라이프","소확행"],
+    l:["게임 속 계절이 바뀌는 게 좋아요.","동물 캐릭터에게 이름을 꼭 붙여 줘요.","하루 한 번 접속해서 물 주는 게 루틴이에요."],
+    tip:"잠들기 직전 화면은 밝기를 낮춰 주세요. 힐링하고 꿀잠까지 챙기면 완벽해요."},
+  PFG:{k:"rank",n:"경쟁전 승부사형",pt:"뜨거운 승부욕",c:["#fff0d6","#e09a2a"],one:"친구들과 팀을 짜서 이기는 순간이 제일 짜릿한 타입. 작전 짜고 실력 올리는 재미에 빠져요.",tags:["승부욕","팀플레이","작전대장"],
+    l:["진 판은 다시 보며 반성해요.","팀원에게 \"나이스!\"를 제일 크게 외쳐요.","시즌이 바뀌면 목표 등급부터 정해요."],
+    tip:"이기는 것만큼 즐기는 것도 실력! 진 판엔 '좋은 경기' 한마디로 마무리해 보세요."},
+  PFE:{k:"party",n:"깔깔 파티게임 분위기 메이커형",pt:"웃음 담당",c:["#ffe3f1","#e06aa6"],one:"이기든 지든 다 같이 웃으면 성공인 타입. 거실에 모이면 제일 먼저 게임기를 켜는 분위기 메이커예요.",tags:["파티게임","분위기메이커","깔깔깔"],
+    l:["져도 제일 크게 웃어요.","가족 모임에서도 게임을 꺼내요.","벌칙 아이디어가 무궁무진해요."],
+    tip:"처음 하는 친구도 낄 수 있게 쉬운 게임부터! 다 같이 웃는 게 진짜 승리예요."},
+  PRG:{k:"build",n:"협동 마을 건축가형",pt:"함께 만드는 설계 감각",c:["#e6eefc","#5b7fd0"],one:"친구들과 역할을 나눠 마을이나 기지를 차근차근 짓는 타입. 완성된 걸 같이 둘러볼 때 제일 뿌듯해요.",tags:["협동건축","설계자","차곡차곡"],
+    l:["설계도를 먼저 그리고 시작해요.","친구 몫의 재료까지 챙겨 둬요.","완성 기념 단체 사진은 필수예요."],
+    tip:"계획대로 안 돼도 괜찮아요. 친구가 엉뚱하게 지은 집이 제일 기억에 남을 수도 있어요."},
+  PRE:{k:"chat",n:"수다 반 게임 반 랜선 친구형",pt:"다정한 연결 고리",c:["#f3ebdf","#b48a5e"],one:"게임은 핑계고 친구들과 수다 떠는 시간이 좋은 타입. 같이 접속해 있기만 해도 든든해요.",tags:["랜선수다","같이있기","다정함"],
+    l:["게임 진도보다 대화가 더 길어요.","오랜만에 연락할 때 게임으로 불러요.","친구 캐릭터 옆에 늘 붙어 다녀요."],
+    tip:"수다가 길어지면 시간 가는 줄 몰라요. 알람 하나 맞춰 두고 놀면 다음 날도 쌩쌩해요."},
+};
+const BEST = {SFG:"PRE",PRE:"SFG",SFE:"PRG",PRG:"SFE",SRG:"PFE",PFE:"SRG",SRE:"PFG",PFG:"SRE"};
+const WORST = {SFG:"SRE",SRE:"SFG",SFE:"SRG",SRG:"SFE",PFG:"PRE",PRE:"PFG",PFE:"PRG",PRG:"PFE"};
+const AX = [["S","P"],["F","R"],["G","E"]];
+const byK = Object.fromEntries(Object.entries(T).map(([code,v])=>[v.k,code]));
+const $ = id => document.getElementById(id);
+const pic = r => `${r.k}.jpg`;
+const URL0 = "https://chaesorablue.github.io/game-type/";
+const BG0 = ["#f1ecff","#ddd2fa"];
+let i = 0, ans = [], cur = null, myCode = null;
+
+function show(v){ ["v-intro","v-q","v-res","v-all"].forEach(x=>$(x).hidden = x!==v); scrollTo({top:0,behavior:"smooth"}); }
+function bg(c){ const s = document.documentElement.style; s.setProperty("--bg1", c[0]); s.setProperty("--bg2", c[1]); }
+
+function ask(){
+  const q = Q[i];
+  $("prog").style.width = (i/Q.length*100)+"%";
+  $("qn").textContent = `Q${i+1} / ${Q.length}`;
+  $("qt").textContent = q.t;
+  $("opts").innerHTML = "";
+  [["a",q.a],["b",q.b]].forEach(([k,txt])=>{
+    const b = document.createElement("button"); b.className="opt"; b.type="button"; b.id=`opt-${k}`; b.textContent = txt;
+    b.onclick = () => { ans[i] = k; i++; i < Q.length ? ask() : finish(); };
+    $("opts").appendChild(b);
+  });
+  $("back").hidden = i===0;
+}
+function finish(){
+  const sc = [0,0,0];
+  Q.forEach((q,n)=>{ const w = n<3 ? 1.5 : 1; sc[q.ax] += ans[n]==="a" ? w : -w; });
+  const code = sc.map((s,n)=>AX[n][s>0?0:1]).join("");
+  myCode = code;
+  history.replaceState(null,"","#"+T[code].k);
+  result(code, "mine");
+}
+function result(code, from){
+  cur = code; const r = T[code];
+  bg(r.c);
+  $("r-lab").textContent = from==="mine" ? "게임할 때 나는" : from==="dex" ? "게이머 유형 도감" : "게임할 때 친구는";
+  $("r-img").src = pic(r); $("r-img").alt = `${r.n} AI 일러스트, ${r.pt}`;
+  $("r-name").textContent = r.n; $("r-one").textContent = r.one;
+  $("r-tags").innerHTML = r.tags.map(t=>`<span>#${t}</span>`).join("");
+  $("r-list").innerHTML = r.l.map(t=>`<li>${t}</li>`).join("");
+  const b = T[BEST[code]], w = T[WORST[code]];
+  $("r-match").innerHTML = `<div class="m"><span class="k">찰떡 케미</span><img src="${pic(b)}" alt="" loading="lazy"><b>${b.n}</b></div><div class="m"><span class="k">같이 하면 티격태격</span><img src="${pic(w)}" alt="" loading="lazy"><b>${w.n}</b></div>`;
+  $("r-tip").textContent = r.tip;
+  $("again").textContent = myCode ? "다시 하기" : "나도 해 보기";
+  show("v-res");
+}
+
+function toast(t){ $("toast").textContent = t; setTimeout(()=>{ if($("toast").textContent===t) $("toast").textContent=""; }, 2500); }
+function shareUrl(){ return URL0 + "#" + T[cur].k; }
+function shareText(){ return cur===myCode ? `게임할 때 나는 ${T[cur].n}! 너는 혼겜파야 파티파야?` : `게이머 유형 테스트에 ${T[cur].n}도 있어! 너는 뭐가 나올까?`; }
+async function copy(){
+  try { await navigator.clipboard.writeText(shareText()+"\n"+shareUrl()); toast("링크를 복사했어요. 친구에게 붙여 넣어 보세요!"); }
+  catch(e){ prompt("이 링크를 복사하세요", shareUrl()); }
+}
+
+function wrapText(ctx, text, x, y, maxW, lh){
+  let line = "", lines = [];
+  for (const w of text.split(" ")){ const test = line ? line+" "+w : w; if (ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; } else line = test; }
+  lines.push(line); lines.forEach((l,n)=>ctx.fillText(l, x, y+n*lh)); return lines.length;
+}
+function loadImg(src){ return new Promise((ok,no)=>{ const m = new Image(); m.onload = () => ok(m); m.onerror = no; m.src = src; }); }
+async function card(){
+  await document.fonts.ready;
+  const r = T[cur], cv = $("cv"), ctx = cv.getContext("2d");
+  const g = ctx.createLinearGradient(0,0,1080,1350); g.addColorStop(0,r.c[0]); g.addColorStop(1,r.c[1]);
+  ctx.fillStyle = g; ctx.fillRect(0,0,1080,1350);
+  ctx.fillStyle = "rgba(255,253,248,.92)"; ctx.beginPath(); ctx.roundRect(60,60,960,1230,56); ctx.fill();
+  ctx.textAlign = "center"; ctx.fillStyle = "#665a78"; ctx.font = "40px Jua, sans-serif";
+  ctx.fillText(cur===myCode ? "게임할 때 나는" : "게이머 유형 테스트", 540, 140);
+  try {
+    const m = await loadImg(pic(r));
+    ctx.save(); ctx.beginPath(); ctx.roundRect(270,175,540,540,40); ctx.clip(); ctx.drawImage(m,270,175,540,540); ctx.restore();
+  } catch(e){}
+  ctx.fillStyle = "#33264a"; ctx.font = (r.n.length > 12 ? "66px" : "76px") + " Jua, sans-serif"; ctx.fillText(r.n, 540, 815);
+  ctx.font = "40px 'Gowun Dodum', sans-serif";
+  const n = wrapText(ctx, r.one, 540, 890, 840, 58);
+  ctx.font = "36px 'Gowun Dodum', sans-serif"; ctx.fillStyle = "#45309a";
+  ctx.fillText(r.tags.map(t=>"#"+t).join("  "), 540, 900 + n*58 + 24);
+  ctx.fillStyle = "#665a78"; ctx.font = "36px Jua, sans-serif";
+  ctx.fillText(`찰떡 케미 ${T[BEST[cur]].n}`, 540, 1160);
+  ctx.font = "28px 'Gowun Dodum', sans-serif"; ctx.fillText("게이머 유형 테스트 · chaesorablue.github.io/game-type", 540, 1225);
+  return new Promise(res => cv.toBlob(res, "image/png"));
+}
+async function saveImg(){
+  const blob = await card(), name = `게이머유형_${T[cur].n}.png`;
+  const file = new File([blob], name, {type:"image/png"});
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    try { await navigator.share({files:[file], text: shareText()+" "+shareUrl()}); return; } catch(e){ if (e.name==="AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000); toast("결과 카드를 저장했어요.");
+}
+async function share(){
+  if (navigator.share) { try { await navigator.share({title:"게이머 유형 테스트", text:shareText(), url:shareUrl()}); return; } catch(e){ if (e.name==="AbortError") return; } }
+  copy();
+}
+function all(){
+  $("all-list").innerHTML = Object.entries(T).map(([code,r])=>
+    `<button type="button" data-code="${code}"><img src="${pic(r)}" alt="" loading="lazy"><span><b>${r.n}</b><small>${r.tags.map(t=>"#"+t).join(" ")}</small></span></button>`).join("");
+  $("all-list").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const c = b.dataset.code; history.replaceState(null,"","#"+T[c].k); result(c, c===myCode ? "mine" : "dex");
+  });
+  show("v-all");
+}
+
+$("mosaic").innerHTML = Object.values(T).map(r=>`<img src="${pic(r)}" alt="">`).join("");
+$("start").onclick = () => { i = 0; ans = []; show("v-q"); ask(); };
+$("back").onclick = () => { if (i>0){ i--; ask(); } };
+$("again").onclick = () => { history.replaceState(null,"",location.pathname); bg(BG0); i=0; ans=[]; show("v-q"); ask(); };
+$("cp").onclick = copy; $("sh").onclick = share; $("img").onclick = saveImg; $("all").onclick = all;
+$("all-back").onclick = () => cur ? show("v-res") : show("v-intro");
+function route(){
+  const code = byK[location.hash.slice(1)];
+  if (code) result(code, code===myCode ? "mine" : "friend");
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
